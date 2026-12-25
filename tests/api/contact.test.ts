@@ -46,6 +46,17 @@ describe("POST /api/contact", () => {
     expect(forwarded.headers.get("Origin")).toBeNull();
   });
 
+  it("tells the mailer which visitor is writing, so it can limit them", async () => {
+    const MAILER = stubMailer();
+    const request = post();
+    request.headers.set("CF-Connecting-IP", "203.0.113.7");
+
+    await onRequest({ request, env: { MAILER } });
+
+    const [forwarded] = MAILER.fetch.mock.lastCall!;
+    expect(forwarded.headers.get("CF-Connecting-IP")).toBe("203.0.113.7");
+  });
+
   it("reports a failed delivery instead of hiding it", async () => {
     const MAILER = stubMailer(new Response(null, { status: 502 }));
 

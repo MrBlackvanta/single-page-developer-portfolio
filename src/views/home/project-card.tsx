@@ -18,7 +18,7 @@ export default function ProjectCard({
       <img
         src={thumbnail.images[0].src}
         srcSet={toSrcSet(thumbnail.images)}
-        sizes="(min-width: 64rem) 540px, (min-width: 48rem) 50vw, 100vw"
+        sizes="(min-width: 64rem) 540px, (min-width: 48rem) calc(50vw - 44px), calc(100vw - 32px)"
         width={540}
         height={400}
         alt={thumbnail.alt}

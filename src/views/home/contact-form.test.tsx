@@ -55,6 +55,20 @@ describe("ContactForm", () => {
     expect(fetchStub).not.toHaveBeenCalled();
   });
 
+  it("speaks up again when Enter is pressed in the field at fault", async () => {
+    render(<ContactForm />);
+    await userEvent.click(field("Name"));
+
+    await userEvent.keyboard("{Enter}");
+    const firstNote = screen.getByText("Please check the highlighted fields.");
+    expect(screen.getByRole("status")).toContainElement(firstNote);
+
+    await userEvent.keyboard("{Enter}");
+    expect(screen.getByText("Please check the highlighted fields.")).not.toBe(
+      firstNote,
+    );
+  });
+
   it("flags a badly formatted email and clears it once it is fixed", async () => {
     stubFetch(accept);
     render(<ContactForm />);

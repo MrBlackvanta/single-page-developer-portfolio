@@ -23,7 +23,7 @@ export default function NotFound() {
         </p>
         <div className="pointer-events-none absolute top-44 -right-16 size-32 v-drift rounded-full border border-white [--drift:-16px] md:top-auto md:bottom-10 lg:right-103 lg:bottom-17" />
         <div className="text-center md:self-center md:pt-16 md:text-left lg:pt-50">
-          <h1 className="text-display-sm text-white md:text-display-md xl:text-display">
+          <h1 className="text-display-sm text-white md:text-display-md xl:text-display forced-colors:leading-[1.3]">
             Page not <br />
             found.
           </h1>

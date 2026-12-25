@@ -27,7 +27,7 @@ export default function Hero() {
         </div>
         <div className="pointer-events-none absolute top-64 -right-16 size-32 v-drift rounded-full border border-white [--drift:-16px] md:top-118 lg:top-130 lg:right-103" />
         <div className="mt-10 text-center md:relative md:col-start-1 md:row-start-1 md:mt-0 md:pt-38 md:text-left lg:pt-50">
-          <h1 className="text-display-sm text-white md:text-display-md xl:text-display">
+          <h1 className="text-display-sm text-white md:text-display-md xl:text-display forced-colors:leading-[1.3]">
             Nice to <br className="hidden md:max-lg:inline" />
             meet you! <br className="md:max-lg:hidden" />
             I’m <br className="hidden md:max-lg:inline" />

@@ -11,7 +11,7 @@ import {
 import { useEffect, useState, type SubmitEvent } from "react";
 import ContactField from "./contact-field";
 
-type Status = "idle" | "sending" | "sent" | "failed";
+type Status = "idle" | "invalid" | "sending" | "sent" | "failed";
 
 const NO_ERRORS: EnquiryErrors = {};
 const SENT_NOTE_DURATION = 3000;
@@ -49,6 +49,11 @@ export default function ContactForm() {
     };
   }
 
+  function settle(outcome: Status) {
+    setStatus(outcome);
+    setAttempts((count) => count + 1);
+  }
+
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending) return;
@@ -59,7 +64,7 @@ export default function ContactForm() {
 
     if (firstInvalid) {
       setShowErrors(true);
-      setStatus("idle");
+      settle("invalid");
       const invalidControl = form.elements.namedItem(firstInvalid);
       if (invalidControl instanceof HTMLElement) invalidControl.focus();
       return;
@@ -72,8 +77,7 @@ export default function ContactForm() {
     const sent = await sendEnquiry(enquiry, trap);
 
     if (sent) setEnquiry(EMPTY_ENQUIRY);
-    setStatus(sent ? "sent" : "failed");
-    setAttempts((count) => count + 1);
+    settle(sent ? "sent" : "failed");
   }
 
   return (
@@ -137,6 +141,11 @@ export default function ContactForm() {
             >
               Your message didn’t send. Please try again.
             </span>
+            {status === "invalid" && (
+              <span className="sr-only">
+                Please check the highlighted fields.
+              </span>
+            )}
           </span>
         </output>
       </div>

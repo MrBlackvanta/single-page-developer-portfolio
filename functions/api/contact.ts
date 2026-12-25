@@ -26,7 +26,10 @@ export async function onRequest({ request, env }: Context) {
   return env.MAILER.fetch(
     new Request(MAILER_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "CF-Connecting-IP": request.headers.get("CF-Connecting-IP") ?? "",
+      },
       body,
     }),
   );
