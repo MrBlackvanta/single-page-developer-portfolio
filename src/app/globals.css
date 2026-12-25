@@ -31,8 +31,8 @@
   --text-display-md--letter-spacing: var(--tracking-display);
   --text-display-md--font-weight: 700;
 
-  --text-display-sm: 2.5rem;
-  --text-display-sm--line-height: 2.5rem;
+  --text-display-sm: clamp(2rem, 10.7vw, 2.5rem);
+  --text-display-sm--line-height: 1;
   --text-display-sm--letter-spacing: var(--tracking-display);
   --text-display-sm--font-weight: 700;
 
@@ -81,10 +81,36 @@
 
   --radius-*: initial;
   --shadow-*: initial;
+
+  --ease-*: initial;
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: var(--ease-glide);
+
+  --animate-*: initial;
+  --animate-draw: draw 500ms var(--ease-glide) 200ms backwards;
+
+  @keyframes draw {
+    from {
+      scale: 0 1;
+    }
+  }
 }
 
 @theme inline {
   --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+@property --pointer-x {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --pointer-y {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
 }
 
 @layer base {
@@ -102,5 +128,31 @@
 
   :focus-visible {
     @apply outline-2 outline-offset-4 outline-mint;
+  }
+}
+
+@utility v-container {
+  @apply mx-auto w-full max-w-293.5 px-4 md:px-8;
+}
+
+@utility v-link {
+  @apply relative inline-block overflow-clip pb-3 text-button text-white uppercase transition-[color] hover:text-mint;
+
+  &::after {
+    @apply absolute right-0 bottom-0 h-0.5 w-[250%] bg-[linear-gradient(90deg,var(--color-mint)_40%,transparent_40%_60%,var(--color-mint)_60%)] duration-500 content-[''] motion-safe:transition-[translate];
+  }
+
+  @variant hover {
+    &::after {
+      @apply translate-x-[60%];
+    }
+  }
+}
+
+@utility v-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    translate: calc(var(--pointer-x) * var(--drift))
+      calc(var(--pointer-y) * var(--drift));
+    transition: translate 500ms var(--ease-glide);
   }
 }

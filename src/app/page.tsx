@@ -1,9 +1,11 @@
-import { SITE_NAME } from "@/data";
+import { PointerTracker } from "@/components/effects";
+import { Hero } from "@/views/home";
 
 export default function Home() {
   return (
     <main className="grow">
-      <h1>{SITE_NAME}</h1>
+      <PointerTracker />
+      <Hero />
     </main>
   );
 }
