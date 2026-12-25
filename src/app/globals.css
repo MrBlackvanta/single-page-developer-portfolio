@@ -4,6 +4,12 @@
 @source not "../**/*.test.ts";
 @source not "../**/*.test.tsx";
 
+@custom-variant hoverable {
+  @media (width >= 64rem) and (hover: hover) and (pointer: fine) {
+    @slot;
+  }
+}
+
 @theme {
   --color-*: initial;
   --color-black: #000000;

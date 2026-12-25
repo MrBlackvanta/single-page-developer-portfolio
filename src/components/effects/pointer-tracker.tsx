@@ -1,6 +1,6 @@
 "use client";
 
-import { offsetFromCenter } from "@/lib/offset-from-center";
+import { offsetFromCenter } from "@/lib";
 import { useEffect } from "react";
 
 export default function PointerTracker() {

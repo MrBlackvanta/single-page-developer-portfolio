@@ -4,10 +4,9 @@ import portrait700 from "@/assets/portrait-700.webp";
 import portrait842 from "@/assets/portrait-842.webp";
 import { Rings } from "@/components/effects";
 import { SITE_NAME } from "@/data";
+import { toSrcSet } from "@/lib";
 
-const portraitSrcSet = [portrait348, portrait445, portrait700, portrait842]
-  .map(({ src, width }) => `${src} ${width}w`)
-  .join(", ");
+const portraits = [portrait348, portrait445, portrait700, portrait842];
 
 export default function Hero() {
   return (
@@ -17,7 +16,7 @@ export default function Hero() {
         <div className="flex h-96 w-44 justify-center overflow-clip bg-linear-to-b/srgb from-charcoal/0 to-charcoal pt-35 md:col-start-1 md:row-start-1 md:-mr-8 md:h-150 md:w-80 md:justify-self-end md:bg-charcoal md:bg-none md:pt-32 lg:mr-0 lg:h-180 lg:w-111 lg:pt-35">
           <img
             src={portrait445.src}
-            srcSet={portraitSrcSet}
+            srcSet={toSrcSet(portraits)}
             sizes="(min-width: 64rem) 444px, (min-width: 48rem) 352px, 176px"
             width={portrait445.width}
             height={portrait445.height}
