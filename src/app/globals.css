@@ -10,6 +10,8 @@
   }
 }
 
+@custom-variant vacant (.peer\/control:placeholder-shown:not(:focus, :autofill) ~ &);
+
 @theme {
   --color-*: initial;
   --color-black: #000000;
@@ -145,7 +147,7 @@
   @apply relative inline-block overflow-clip pb-3 text-button text-white uppercase transition-[color] hover:text-mint;
 
   &::after {
-    @apply absolute right-0 bottom-0 h-0.5 w-[250%] bg-[linear-gradient(90deg,var(--color-mint)_40%,transparent_40%_60%,var(--color-mint)_60%)] duration-500 content-[''] motion-safe:transition-[translate];
+    @apply absolute right-0 bottom-0 h-0.5 w-[250%] bg-[linear-gradient(90deg,var(--color-mint)_40%,transparent_40%_60%,var(--color-mint)_60%)] content-[''] motion-safe:transition-[translate] motion-safe:duration-500;
   }
 
   @variant hover {
@@ -160,5 +162,17 @@
     translate: calc(var(--pointer-x) * var(--drift))
       calc(var(--pointer-y) * var(--drift));
     transition: translate 500ms var(--ease-glide);
+  }
+}
+
+@utility v-field {
+  @apply block w-full border-b border-white px-6 pb-4 text-field text-white caret-mint autofill:bg-clip-text autofill:[-webkit-text-fill-color:var(--color-white)] focus-visible:outline-transparent aria-invalid:border-coral aria-invalid:pr-10;
+}
+
+@utility v-note {
+  @apply hidden -translate-y-2 text-error opacity-0 motion-safe:transition-[opacity,translate,display] motion-safe:transition-discrete;
+
+  &[data-show] {
+    @apply block translate-y-0 opacity-100 motion-safe:starting:-translate-y-2 motion-safe:starting:opacity-0;
   }
 }

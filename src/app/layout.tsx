@@ -56,7 +56,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} antialiased`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${spaceGrotesk.variable} antialiased motion-safe:scroll-smooth`}
+    >
       <body className="flex min-h-dvh flex-col">
         <SiteHeader />
         {children}

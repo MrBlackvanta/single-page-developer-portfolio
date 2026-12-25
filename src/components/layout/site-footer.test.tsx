@@ -27,4 +27,17 @@ describe("SiteFooter", () => {
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });
+
+  it("repeats the way home and the profiles", () => {
+    render(<SiteFooter />);
+
+    const footer = within(screen.getByRole("contentinfo"));
+
+    expect(footer.getByRole("link", { name: "abdelaal" })).toHaveAttribute(
+      "href",
+      "/",
+    );
+    for (const name of ["GitHub", "LinkedIn", "Upwork"])
+      expect(footer.getByRole("link", { name })).toBeVisible();
+  });
 });

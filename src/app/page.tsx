@@ -1,5 +1,5 @@
 import { PointerTracker } from "@/components/effects";
-import { Hero, Projects, Skills } from "@/views/home";
+import { Contact, Hero, Projects, Skills } from "@/views/home";
 
 export default function Home() {
   return (
@@ -8,6 +8,7 @@ export default function Home() {
       <Hero />
       <Skills />
       <Projects />
+      <Contact />
     </main>
   );
 }
